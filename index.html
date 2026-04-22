@@ -1,0 +1,1751 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Rishika Purella — Full Stack Developer & Tech Lead</title>
+    <meta
+      name="description"
+      content="Rishika Purella is a full stack developer and Tech Lead at Relai with four years building products across web, Android, iOS and AI — including Plattr, a bulk food delivery platform."
+    />
+    <meta property="og:title" content="Rishika Purella — Full Stack Developer & Tech Lead" />
+    <meta
+      property="og:description"
+      content="Four years shipping products across web, mobile, and AI. Currently Tech Lead at Relai."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,100;1,9..144,300..900,100&family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ─── Tokens ───────────────────────────────────────────── */
+      :root {
+        --sky-50: #f0f9ff;
+        --sky-100: #e0f2fe;
+        --sky-200: #bae6fd;
+        --sky-300: #7dd3fc;
+        --sky-400: #38bdf8;
+        --sky-500: #0ea5e9;
+        --sky-600: #0284c7;
+        --sky-700: #0369a1;
+        --sky-800: #075985;
+        --sky-900: #0c4a6e;
+        --sky-950: #082f49;
+
+        --ink-50: #fafafa;
+        --ink-100: #f4f4f5;
+        --ink-200: #e4e4e7;
+        --ink-300: #d4d4d8;
+        --ink-400: #a1a1aa;
+        --ink-500: #71717a;
+        --ink-600: #52525b;
+        --ink-700: #3f3f46;
+        --ink-800: #27272a;
+        --ink-900: #18181b;
+        --ink-950: #09090b;
+
+        --paper: #fbfbfa;
+        --rule: rgba(9, 9, 11, 0.08);
+        --rule-strong: rgba(9, 9, 11, 0.14);
+
+        --serif: "Fraunces", "Times New Roman", serif;
+        --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+        --mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
+
+        --step--1: clamp(0.78rem, 0.77rem + 0.08vw, 0.82rem);
+        --step-0: clamp(0.94rem, 0.91rem + 0.15vw, 1rem);
+        --step-1: clamp(1.13rem, 1.07rem + 0.3vw, 1.27rem);
+        --step-2: clamp(1.35rem, 1.25rem + 0.52vw, 1.62rem);
+        --step-3: clamp(1.62rem, 1.44rem + 0.88vw, 2.07rem);
+        --step-4: clamp(1.94rem, 1.65rem + 1.4vw, 2.64rem);
+        --step-5: clamp(2.33rem, 1.87rem + 2.2vw, 3.37rem);
+        --step-6: clamp(2.79rem, 2.09rem + 3.37vw, 4.3rem);
+        --step-7: clamp(3.35rem, 2.29rem + 5.09vw, 5.5rem);
+
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      }
+
+      /* ─── Reset ────────────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--sans);
+        font-size: var(--step-0);
+        line-height: 1.55;
+        color: var(--ink-900);
+        background: var(--paper);
+        overflow-x: hidden;
+      }
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+      ::selection {
+        background: var(--sky-300);
+        color: var(--ink-950);
+      }
+
+      /* ─── Page chrome ──────────────────────────────────────── */
+      .shell {
+        position: relative;
+        min-height: 100dvh;
+      }
+
+      /* soft background wash that anchors the sky-blue theme without being noisy */
+      .shell::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(1000px 600px at 85% -10%, rgba(14, 165, 233, 0.12), transparent 60%),
+          radial-gradient(900px 500px at -10% 100%, rgba(125, 211, 252, 0.1), transparent 60%),
+          linear-gradient(to bottom, #fbfbfa, #f6f8fb);
+        z-index: -2;
+        pointer-events: none;
+      }
+
+      /* subtle grain to kill banding */
+      .shell::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        opacity: 0.6;
+        mix-blend-mode: multiply;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      .wrap {
+        max-width: 1240px;
+        margin-inline: auto;
+        padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+      }
+
+      /* ─── Nav ─────────────────────────────────────────────── */
+      nav.top {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: saturate(1.4) blur(14px);
+        -webkit-backdrop-filter: saturate(1.4) blur(14px);
+        background: rgba(251, 251, 250, 0.72);
+        border-bottom: 1px solid transparent;
+        transition: border-color 220ms var(--ease-out);
+      }
+      nav.top[data-scrolled="true"] {
+        border-bottom-color: var(--rule);
+      }
+      nav.top .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 18px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--serif);
+        font-variation-settings: "opsz" 16, "SOFT" 50;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+      }
+      .brand .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--sky-500);
+        box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.16);
+        animation: pulse 2.8s var(--ease-in-out) infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.14); }
+        50% { box-shadow: 0 0 0 8px rgba(14, 165, 233, 0.04); }
+      }
+      .brand em {
+        font-style: italic;
+        font-variation-settings: "opsz" 16, "SOFT" 100;
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        font-size: 14px;
+        color: var(--ink-600);
+      }
+      .nav-links a {
+        position: relative;
+        padding-block: 6px;
+        transition: color 200ms var(--ease-out);
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 280ms var(--ease-out);
+      }
+      .nav-links a:hover {
+        color: var(--ink-950);
+      }
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px 9px 16px;
+        border-radius: 999px;
+        background: var(--ink-950);
+        color: white;
+        font-size: 14px;
+        transition: transform 180ms var(--ease-out), background-color 200ms var(--ease-out);
+      }
+      .nav-cta:active {
+        transform: scale(0.97);
+      }
+      .nav-cta:hover {
+        background: var(--sky-700);
+      }
+      .nav-cta svg {
+        transition: transform 220ms var(--ease-out);
+      }
+      .nav-cta:hover svg {
+        transform: translate(2px, -2px);
+      }
+
+      @media (max-width: 720px) {
+        .nav-links { display: none; }
+      }
+
+      /* ─── Hero ────────────────────────────────────────────── */
+      header.hero {
+        padding-block: clamp(40px, 7vw, 80px) clamp(32px, 5vw, 56px);
+        position: relative;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--mono);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--ink-500);
+        margin-bottom: 20px;
+      }
+      .eyebrow .bar {
+        width: 22px;
+        height: 1px;
+        background: var(--sky-500);
+      }
+      .hero h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-variation-settings: "opsz" 144, "SOFT" 30;
+        font-size: var(--step-7);
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        margin: 0 0 20px;
+        color: var(--ink-950);
+      }
+      .hero h1 .soft {
+        font-style: italic;
+        font-weight: 300;
+        color: var(--sky-700);
+        font-variation-settings: "opsz" 144, "SOFT" 100;
+      }
+      .hero h1 .amp {
+        display: inline-block;
+        transform: translateY(0.05em);
+        color: var(--sky-500);
+        font-style: italic;
+        font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 300;
+      }
+
+      .hero .lede {
+        max-width: 58ch;
+        font-size: var(--step-2);
+        line-height: 1.4;
+        color: var(--ink-700);
+        font-weight: 300;
+      }
+      .hero .lede b {
+        font-weight: 500;
+        color: var(--ink-950);
+      }
+
+      .meta {
+        margin-top: 32px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(16px, 2vw, 28px);
+        padding-top: 20px;
+        border-top: 1px solid var(--rule);
+      }
+      .meta dt {
+        font-family: var(--mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--ink-500);
+        margin-bottom: 10px;
+      }
+      .meta dd {
+        margin: 0;
+        font-size: var(--step-0);
+        color: var(--ink-900);
+      }
+      .meta dd .inline-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #10b981;
+        margin-right: 8px;
+        vertical-align: middle;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+      }
+
+      @media (max-width: 720px) {
+        .meta { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      /* ─── Section chrome ──────────────────────────────────── */
+      section {
+        padding-block: clamp(40px, 6vw, 72px);
+        position: relative;
+      }
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 200px) 1fr;
+        gap: clamp(24px, 5vw, 80px);
+        align-items: baseline;
+        margin-bottom: clamp(24px, 3.5vw, 44px);
+      }
+      .section-head .tag {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-500);
+      }
+      .section-head .tag .idx {
+        color: var(--sky-600);
+      }
+      .section-head h2 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-variation-settings: "opsz" 144, "SOFT" 30;
+        font-size: var(--step-5);
+        line-height: 1.02;
+        letter-spacing: -0.025em;
+        color: var(--ink-950);
+        margin: 0;
+        max-width: 22ch;
+      }
+      .section-head h2 em {
+        font-style: italic;
+        color: var(--sky-700);
+        font-variation-settings: "opsz" 144, "SOFT" 100;
+      }
+      @media (max-width: 720px) {
+        .section-head { grid-template-columns: 1fr; }
+      }
+
+      /* ─── About ───────────────────────────────────────────── */
+      .about-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+        gap: clamp(24px, 5vw, 80px);
+        align-items: start;
+      }
+      .about-grid > .side {
+        position: sticky;
+        top: 96px;
+      }
+      @media (max-width: 720px) {
+        .about-grid > .side { position: static; }
+      }
+      .about-grid .prose {
+        max-width: 62ch;
+        font-size: var(--step-1);
+        line-height: 1.6;
+        color: var(--ink-700);
+        font-weight: 300;
+      }
+      .about-grid .prose p + p {
+        margin-top: 1.1em;
+      }
+      .about-grid .prose b {
+        color: var(--ink-950);
+        font-weight: 500;
+      }
+      .about-grid .side {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-500);
+        line-height: 1.9;
+      }
+      .about-grid .side ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .about-grid .side li {
+        display: flex;
+        justify-content: space-between;
+        padding-block: 6px;
+        border-bottom: 1px dashed var(--rule);
+      }
+      .about-grid .side li span:last-child {
+        color: var(--ink-900);
+      }
+      @media (max-width: 720px) {
+        .about-grid { grid-template-columns: 1fr; }
+      }
+
+      /* ─── Experience timeline ────────────────────────────── */
+      .exp {
+        display: grid;
+        grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+        gap: clamp(24px, 5vw, 80px);
+        align-items: start;
+      }
+      .exp > .side {
+        position: sticky;
+        top: 96px;
+      }
+      .exp .slots {
+        display: flex;
+        flex-direction: column;
+      }
+      @media (max-width: 820px) {
+        .exp > .side { position: static; }
+      }
+      .slot {
+        display: grid;
+        grid-template-columns: 160px 1fr auto;
+        gap: 24px;
+        align-items: start;
+        padding-block: 22px;
+        border-top: 1px solid var(--rule);
+      }
+      .slot:last-child {
+        border-bottom: 1px solid var(--rule);
+      }
+      .slot .year {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        color: var(--ink-500);
+        padding-top: 4px;
+      }
+      .slot .role {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .slot .role .t {
+        font-family: var(--serif);
+        font-size: var(--step-2);
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        color: var(--ink-950);
+        font-weight: 400;
+        font-variation-settings: "opsz" 72, "SOFT" 50;
+      }
+      .slot .role .c {
+        color: var(--ink-600);
+        font-size: 14px;
+      }
+      .slot .role .c a {
+        color: var(--sky-700);
+        border-bottom: 1px solid rgba(3, 105, 161, 0.24);
+        padding-bottom: 1px;
+        transition: border-color 200ms var(--ease-out);
+      }
+      .slot .role .c a:hover {
+        border-bottom-color: var(--sky-700);
+      }
+      .slot .chip {
+        justify-self: end;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--rule);
+        color: var(--ink-600);
+        white-space: nowrap;
+      }
+      .slot .chip.live {
+        background: var(--sky-50);
+        color: var(--sky-800);
+        border-color: rgba(3, 105, 161, 0.2);
+      }
+      .slot .chip.live::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        background: var(--sky-500);
+        border-radius: 50%;
+        margin-right: 8px;
+        vertical-align: middle;
+        box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+      }
+      @media (max-width: 820px) {
+        .exp { grid-template-columns: 1fr; }
+        .slot { grid-template-columns: 90px 1fr; }
+        .slot .chip { grid-column: 1 / -1; justify-self: start; margin-top: 6px; }
+      }
+
+      /* ─── Case study (Plattr) ────────────────────────────── */
+      .case {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(24px, 3vw, 48px);
+        padding: clamp(24px, 3.5vw, 44px);
+        background: linear-gradient(180deg, #ffffff 0%, #f5faff 100%);
+        border: 1px solid var(--rule);
+        border-radius: 24px;
+        isolation: isolate;
+        align-items: start;
+      }
+      /* Left column: title + description + meta stays pinned while surfaces scroll past. */
+      .case > .case-title {
+        position: sticky;
+        top: 96px;
+        align-self: start;
+      }
+      .case::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(400px 200px at 10% 0%, rgba(14, 165, 233, 0.08), transparent 70%),
+          radial-gradient(600px 280px at 110% 100%, rgba(125, 211, 252, 0.14), transparent 70%);
+        pointer-events: none;
+        z-index: -1;
+        border-radius: inherit;
+      }
+      .case .label {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--sky-700);
+        margin-bottom: 18px;
+      }
+      .case h3 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-variation-settings: "opsz" 144, "SOFT" 30;
+        font-size: var(--step-5);
+        line-height: 1;
+        letter-spacing: -0.028em;
+        margin: 0 0 16px;
+        color: var(--ink-950);
+      }
+      .case h3 em {
+        font-style: italic;
+        color: var(--sky-700);
+        font-variation-settings: "opsz" 144, "SOFT" 100;
+      }
+      .case .sub {
+        font-size: var(--step-1);
+        color: var(--ink-700);
+        font-weight: 300;
+        max-width: 44ch;
+        line-height: 1.5;
+      }
+      .case .meta-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid var(--rule);
+        font-size: 14px;
+      }
+      .case .meta-row dt {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-500);
+        margin-bottom: 6px;
+      }
+      .case .meta-row dd {
+        margin: 0;
+        color: var(--ink-900);
+      }
+      .case .meta-row a {
+        color: var(--sky-700);
+        border-bottom: 1px solid rgba(3, 105, 161, 0.24);
+      }
+
+      /* surfaces column — vertical stack so sticky left has room to scroll */
+      .case .surfaces {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        perspective: 1000px;
+      }
+      .case .surfaces .surface {
+        transform-style: preserve-3d;
+      }
+      .surface {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 24px 26px;
+        border-radius: 18px;
+        background: white;
+        border: 1px solid var(--rule);
+        overflow: hidden;
+        transition:
+          transform 420ms var(--ease-out),
+          border-color 320ms var(--ease-out),
+          box-shadow 420ms var(--ease-out),
+          opacity 420ms var(--ease-out);
+        min-height: 320px;
+      }
+      /* Scroll-active state: surface in the middle band of viewport lifts + glows. */
+      .surface[data-active="true"] {
+        border-color: var(--sky-300);
+        box-shadow:
+          0 30px 60px -30px rgba(14, 165, 233, 0.35),
+          0 1px 0 0 rgba(14, 165, 233, 0.1);
+      }
+      .surface[data-active="false"] {
+        opacity: 0.55;
+      }
+      .surface:hover {
+        border-color: var(--sky-300);
+        box-shadow: 0 30px 60px -30px rgba(14, 165, 233, 0.4);
+      }
+      .surface .surface-k {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-500);
+      }
+      .surface .surface-t {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: var(--step-2);
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        color: var(--ink-950);
+        margin-top: 8px;
+      }
+      .surface .surface-d {
+        font-size: 13px;
+        color: var(--ink-600);
+        margin-top: 8px;
+        line-height: 1.45;
+      }
+      .surface .surface-art {
+        position: absolute;
+        right: -20px;
+        bottom: -20px;
+        opacity: 0.14;
+      }
+      .surface.ai {
+        background: linear-gradient(180deg, var(--sky-950), #051020);
+        color: white;
+        border-color: transparent;
+        min-height: 360px;
+      }
+      .surface.ai .surface-k {
+        color: var(--sky-300);
+      }
+      .surface.ai .surface-t {
+        color: white;
+      }
+      .surface.ai .surface-d {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .surface.ai::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(300px 140px at 0% 100%, rgba(14, 165, 233, 0.28), transparent 60%),
+          radial-gradient(240px 120px at 100% 0%, rgba(125, 211, 252, 0.18), transparent 60%);
+        pointer-events: none;
+      }
+      .surface.ai:hover {
+        border-color: transparent;
+        box-shadow: 0 20px 40px -20px rgba(14, 165, 233, 0.55);
+      }
+      .surface.ai .tokens {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .surface.ai .tokens span {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--sky-200);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      @media (max-width: 900px) {
+        .case { grid-template-columns: 1fr; }
+        .case > .case-title { position: static; }
+        .surface { min-height: 240px; }
+        .surface.ai { min-height: 280px; }
+      }
+
+      /* ─── Stack (skills grid) ────────────────────────────── */
+      .stack {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--rule);
+        border: 1px solid var(--rule);
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .stack .cell {
+        background: rgba(255, 255, 255, 0.7);
+        padding: 22px 20px;
+        transition: background 260ms var(--ease-out);
+      }
+      .stack .cell:hover {
+        background: white;
+      }
+      .stack .cell h4 {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--sky-700);
+        margin: 0 0 16px;
+      }
+      .stack .cell ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .stack .cell li {
+        font-size: 14px;
+        color: var(--ink-800);
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .stack .cell li::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        background: var(--sky-500);
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .stack .cell li span {
+        color: var(--ink-500);
+        font-family: var(--mono);
+        font-size: 11px;
+        margin-left: auto;
+      }
+      @media (max-width: 900px) {
+        .stack { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      /* ─── Metrics row ─────────────────────────────────────── */
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(20px, 3vw, 48px);
+        padding-block: clamp(32px, 4vw, 52px);
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+      }
+      .metric .n {
+        font-family: var(--serif);
+        font-weight: 300;
+        font-variation-settings: "opsz" 144, "SOFT" 30;
+        font-size: var(--step-6);
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--ink-950);
+      }
+      .metric .n em {
+        color: var(--sky-600);
+        font-style: italic;
+        font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 300;
+      }
+      .metric .l {
+        font-family: var(--mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--ink-500);
+        margin-top: 12px;
+        max-width: 20ch;
+        line-height: 1.5;
+      }
+      @media (max-width: 720px) {
+        .metrics { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+      }
+
+      /* ─── Contact / CTA ───────────────────────────────────── */
+      .cta {
+        margin-top: clamp(24px, 3.5vw, 44px);
+        padding: clamp(32px, 4.5vw, 60px) clamp(24px, 4vw, 56px);
+        border-radius: 28px;
+        background: linear-gradient(140deg, var(--sky-950) 0%, #051429 55%, #020a16 100%);
+        color: white;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .cta::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(500px 300px at 10% 0%, rgba(14, 165, 233, 0.35), transparent 60%),
+          radial-gradient(600px 400px at 100% 120%, rgba(56, 189, 248, 0.22), transparent 60%);
+        pointer-events: none;
+        z-index: -1;
+      }
+      .cta::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+        -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+        pointer-events: none;
+      }
+      .cta .tag {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--sky-300);
+      }
+      .cta h2 {
+        font-family: var(--serif);
+        font-weight: 300;
+        font-variation-settings: "opsz" 144, "SOFT" 30;
+        font-size: var(--step-6);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin: 12px 0 18px;
+        max-width: 14ch;
+      }
+      .cta h2 em {
+        font-style: italic;
+        color: var(--sky-300);
+        font-variation-settings: "opsz" 144, "SOFT" 100;
+      }
+      .cta p {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: var(--step-1);
+        max-width: 44ch;
+        font-weight: 300;
+        line-height: 1.5;
+      }
+      .cta .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 20px;
+        border-radius: 999px;
+        font-size: 15px;
+        transition:
+          transform 200ms var(--ease-out),
+          background 260ms var(--ease-out),
+          color 260ms var(--ease-out);
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn.primary {
+        background: white;
+        color: var(--ink-950);
+      }
+      .btn.primary:hover {
+        background: var(--sky-200);
+      }
+      .btn.ghost {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+      }
+      .btn.ghost:hover {
+        border-color: var(--sky-300);
+        color: var(--sky-200);
+      }
+      .btn svg {
+        transition: transform 240ms var(--ease-out);
+      }
+      .btn:hover svg {
+        transform: translateX(3px);
+      }
+      .cta-socials {
+        margin-top: 32px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .cta-socials a {
+        color: rgba(255, 255, 255, 0.85);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        padding-bottom: 1px;
+        transition: border-color 220ms var(--ease-out), color 220ms var(--ease-out);
+      }
+      .cta-socials a:hover {
+        color: var(--sky-200);
+        border-bottom-color: var(--sky-200);
+      }
+
+      /* ─── Footer ──────────────────────────────────────────── */
+      footer {
+        padding-block: 24px 32px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--ink-500);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        border-top: 1px solid var(--rule);
+        margin-top: clamp(32px, 4vw, 56px);
+      }
+      footer .colophon span + span::before {
+        content: "·";
+        margin-inline: 10px;
+        color: var(--ink-400);
+      }
+
+      /* ─── Reveal-on-scroll ───────────────────────────────── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 700ms var(--ease-out),
+          transform 700ms var(--ease-out);
+      }
+      .reveal.seen {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* hero staggered entry using animation-delay */
+      .hero .anim {
+        opacity: 0;
+        transform: translateY(12px);
+        animation: rise 900ms var(--ease-out) forwards;
+      }
+      .hero .eyebrow.anim { animation-delay: 120ms; }
+      .hero h1 .l1 { animation: rise 900ms var(--ease-out) 220ms forwards; display: inline-block; opacity: 0; transform: translateY(12px); }
+      .hero h1 .l2 { animation: rise 900ms var(--ease-out) 320ms forwards; display: inline-block; opacity: 0; transform: translateY(12px); }
+      .hero h1 .l3 { animation: rise 900ms var(--ease-out) 420ms forwards; display: inline-block; opacity: 0; transform: translateY(12px); }
+      .hero .lede.anim { animation-delay: 560ms; }
+      .hero .meta.anim { animation-delay: 720ms; }
+      @keyframes rise {
+        to { opacity: 1; transform: none; }
+      }
+
+      /* ─── Scroll effects ─────────────────────────────────── */
+      /* Thin scroll progress rail at the very top. */
+      .progress-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        z-index: 100;
+        background: transparent;
+        pointer-events: none;
+      }
+      .progress-rail i {
+        display: block;
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(90deg, var(--sky-400), var(--sky-600));
+        transform-origin: left;
+        transform: scaleX(var(--p, 0));
+        transition: transform 60ms linear;
+      }
+
+      /* Word-by-word heading reveal. Each word rises + fades independently. */
+      .split-word {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(0.3em) rotate(1.2deg);
+        transition:
+          opacity 520ms var(--ease-out),
+          transform 620ms var(--ease-out);
+        transition-delay: calc(var(--i, 0) * 42ms);
+      }
+      .split.seen .split-word {
+        opacity: 1;
+        transform: none;
+      }
+      .split-space {
+        display: inline-block;
+        width: 0.28em;
+      }
+
+      /* Parallax wash behind the hero — follows scroll at ~35% speed. */
+      .hero-wash {
+        position: absolute;
+        inset: -20% -10% auto -10%;
+        height: 120%;
+        background:
+          radial-gradient(500px 340px at 85% 20%, rgba(14, 165, 233, 0.22), transparent 60%),
+          radial-gradient(500px 300px at 15% 80%, rgba(125, 211, 252, 0.18), transparent 60%);
+        will-change: transform;
+        transform: translate3d(0, var(--wash-y, 0), 0);
+        pointer-events: none;
+        z-index: -1;
+        filter: blur(8px);
+      }
+
+      /* Case-study surfaces subtly rotate in as they enter. */
+      .surfaces > .surface {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+        transition:
+          opacity 560ms var(--ease-out),
+          transform 620ms var(--ease-out);
+        transition-delay: calc(var(--i, 0) * 80ms);
+      }
+      .case.seen .surfaces > .surface {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Experience slots slide in from the left. */
+      .slot {
+        opacity: 0;
+        transform: translateX(-14px);
+        transition:
+          opacity 520ms var(--ease-out),
+          transform 620ms var(--ease-out);
+        transition-delay: calc(var(--i, 0) * 70ms);
+      }
+      .slot.seen {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Stack cells stagger. */
+      .stack .cell {
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+          opacity 520ms var(--ease-out),
+          transform 620ms var(--ease-out),
+          background 260ms var(--ease-out);
+        transition-delay: calc(var(--i, 0) * 70ms);
+      }
+      .stack.seen .cell {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Metric numbers ease up when they come into view. */
+      .metric {
+        opacity: 0;
+        transform: translateY(10px);
+        transition:
+          opacity 520ms var(--ease-out),
+          transform 620ms var(--ease-out);
+        transition-delay: calc(var(--i, 0) * 90ms);
+      }
+      .metrics.seen .metric {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Section idx number gets underlined on approach. */
+      .section-head .tag .idx {
+        color: var(--sky-600);
+        position: relative;
+      }
+      .section-head .tag .idx::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -3px;
+        height: 1px;
+        background: var(--sky-500);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 520ms var(--ease-out) 160ms;
+      }
+      .section-head.seen .tag .idx::after {
+        transform: scaleX(1);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .reveal, .surfaces > .surface, .slot, .stack .cell, .metric, .split-word { opacity: 1; transform: none; }
+        .hero .anim, .hero h1 span { opacity: 1; transform: none; animation: none; }
+        .hero-wash { transform: none; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="shell">
+      <!-- Scroll progress rail -->
+      <div class="progress-rail" aria-hidden="true"><i id="progress-i"></i></div>
+
+      <!-- ─── NAV ─────────────────────────────────────────── -->
+      <nav class="top" id="topnav">
+        <div class="wrap row">
+          <a href="#top" class="brand">
+            <span class="dot"></span>
+            <span>Rishika <em>Purella</em></span>
+          </a>
+          <div class="nav-links">
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#stack">Stack</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <a href="#contact" class="nav-cta">
+            Let's talk
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+
+      <!-- ─── HERO ────────────────────────────────────────── -->
+      <header class="hero wrap" id="top">
+        <div class="hero-wash" aria-hidden="true"></div>
+        <div class="eyebrow anim">
+          <span class="bar"></span>
+          <span>Full Stack Developer · Tech Lead · Based in Hyderabad</span>
+        </div>
+
+        <h1>
+          <span class="l1">I build products</span><br />
+          <span class="l2">that feel <span class="soft">considered</span></span><br />
+          <span class="l3">end <span class="amp">to</span> end.</span>
+        </h1>
+
+        <p class="lede anim">
+          I'm <b>Rishika Purella</b>, a full stack developer with four years of shipping
+          real products across <b>web, Android, iOS,</b> and <b>AI</b>. Currently Tech
+          Lead at <b>Relai</b>, a proptech company rebuilding how people buy homes with
+          data-backed guidance.
+        </p>
+
+        <dl class="meta anim">
+          <div>
+            <dt>Status</dt>
+            <dd><span class="inline-dot"></span>Open to select work</dd>
+          </div>
+          <div>
+            <dt>Role</dt>
+            <dd>Tech Lead · Full Stack</dd>
+          </div>
+          <div>
+            <dt>Experience</dt>
+            <dd>4 years, shipping</dd>
+          </div>
+          <div>
+            <dt>Locale</dt>
+            <dd>Hyderabad, IN</dd>
+          </div>
+        </dl>
+      </header>
+
+      <!-- ─── ABOUT ──────────────────────────────────────── -->
+      <section id="about" class="wrap">
+        <div class="section-head reveal" data-split>
+          <div class="tag"><span class="idx">01 /</span> About</div>
+          <h2>Engineer who treats <em>craft</em> as a first-class requirement.</h2>
+        </div>
+        <div class="about-grid">
+          <aside class="side reveal">
+            <ul>
+              <li><span>Focus</span><span>Product eng</span></li>
+              <li><span>Surfaces</span><span>Web · iOS · Android</span></li>
+              <li><span>Leading</span><span>Small teams</span></li>
+              <li><span>Shipped</span><span>Plattr · Relai</span></li>
+              <li><span>Writes</span><span>TS · Swift · Kotlin</span></li>
+            </ul>
+          </aside>
+          <div class="prose reveal">
+            <p>
+              I work across the whole stack because products are never one layer. A
+              good feature needs a sensible schema, a fast API, a UI that respects the
+              user, and a mobile experience that doesn't feel like an afterthought.
+              I like owning all of it.
+            </p>
+            <p>
+              Most of what I've shipped has been built <b>from empty repo to production</b>
+              — Plattr's website and both native apps, Relai's core proptech features,
+              and an AI menu planner that turns a rough brief into a real catering
+              order. I care about the small decisions: the loading state, the empty
+              state, the one-tap flow that saves someone a minute they'll never get back.
+            </p>
+            <p>
+              Right now I'm leading engineering at <b>Relai</b>, where we're
+              reshaping property buying with data-backed guidance — RERA-verified
+              listings, loan & legal in one place. Before that, I built <b>Plattr</b>
+              end-to-end: the web storefront, both mobile apps, and the AI planner
+              that powers bulk ordering for offices and events.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── FEATURED CASE STUDY ─────────────────────────── -->
+      <section id="work" class="wrap">
+        <div class="section-head reveal" data-split>
+          <div class="tag"><span class="idx">02 /</span> Selected Work</div>
+          <h2>One brief, four <em>surfaces</em>.</h2>
+        </div>
+
+        <article class="case reveal">
+          <div class="case-title">
+            <div class="label">Independent project · Plattr</div>
+            <h3>A bulk food platform, <em>built alone</em>, shipped on every surface someone might order from.</h3>
+            <p class="sub">
+              Plattr helps people in Bangalore order catering for house parties,
+              team lunches and large events. I designed and shipped the whole stack:
+              a marketing + ordering website, native Android and iOS apps, and an
+              AI menu planner that drafts the entire order from a short prompt.
+            </p>
+            <dl class="meta-row">
+              <div>
+                <dt>Role</dt>
+                <dd>Full Stack Lead — solo</dd>
+              </div>
+              <div>
+                <dt>Timeline</dt>
+                <dd>2022 — ongoing</dd>
+              </div>
+              <div>
+                <dt>Surfaces</dt>
+                <dd>Web · iOS · Android · AI</dd>
+              </div>
+              <div>
+                <dt>Live at</dt>
+                <dd><a href="https://plattr.club" target="_blank" rel="noopener noreferrer">plattr.club ↗</a></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="surfaces">
+            <div class="surface">
+              <div>
+                <div class="surface-k">Web</div>
+                <div class="surface-t">plattr.club</div>
+                <div class="surface-d">
+                  Vite + React. Menu browsing, bulk cart, checkout, event scheduling.
+                </div>
+              </div>
+              <svg class="surface-art" width="120" height="120" viewBox="0 0 120 120" fill="none">
+                <rect x="18" y="24" width="84" height="72" rx="8" stroke="#0ea5e9" stroke-width="1.4"/>
+                <rect x="18" y="24" width="84" height="14" rx="8" fill="#0ea5e9"/>
+                <circle cx="26" cy="31" r="1.8" fill="white"/><circle cx="32" cy="31" r="1.8" fill="white"/><circle cx="38" cy="31" r="1.8" fill="white"/>
+                <rect x="26" y="48" width="30" height="6" rx="2" fill="#0ea5e9" opacity=".5"/>
+                <rect x="26" y="58" width="60" height="3" rx="1.5" fill="#0ea5e9" opacity=".3"/>
+                <rect x="26" y="66" width="48" height="3" rx="1.5" fill="#0ea5e9" opacity=".3"/>
+                <rect x="26" y="76" width="30" height="12" rx="6" fill="#0ea5e9"/>
+              </svg>
+            </div>
+            <div class="surface">
+              <div>
+                <div class="surface-k">Android</div>
+                <div class="surface-t">Native app</div>
+                <div class="surface-d">
+                  Kotlin. Order tracking, push, fast re-order flows.
+                </div>
+              </div>
+              <svg class="surface-art" width="120" height="120" viewBox="0 0 120 120" fill="none">
+                <rect x="34" y="14" width="52" height="92" rx="8" stroke="#0ea5e9" stroke-width="1.4"/>
+                <rect x="34" y="14" width="52" height="8" rx="4" fill="#0ea5e9"/>
+                <rect x="42" y="30" width="36" height="18" rx="4" fill="#0ea5e9" opacity=".35"/>
+                <rect x="42" y="52" width="36" height="4" rx="2" fill="#0ea5e9" opacity=".25"/>
+                <rect x="42" y="60" width="28" height="4" rx="2" fill="#0ea5e9" opacity=".25"/>
+                <rect x="42" y="76" width="36" height="22" rx="4" fill="#0ea5e9" opacity=".15"/>
+              </svg>
+            </div>
+            <div class="surface">
+              <div>
+                <div class="surface-k">iOS</div>
+                <div class="surface-t">Native app</div>
+                <div class="surface-d">
+                  Swift / SwiftUI. Parity with Android + deeper gestures.
+                </div>
+              </div>
+              <svg class="surface-art" width="120" height="120" viewBox="0 0 120 120" fill="none">
+                <rect x="34" y="14" width="52" height="92" rx="12" stroke="#0ea5e9" stroke-width="1.4"/>
+                <rect x="52" y="18" width="16" height="3" rx="1.5" fill="#0ea5e9"/>
+                <circle cx="60" cy="98" r="4" stroke="#0ea5e9" stroke-width="1.2"/>
+                <rect x="42" y="30" width="36" height="10" rx="3" fill="#0ea5e9" opacity=".4"/>
+                <rect x="42" y="46" width="36" height="26" rx="6" fill="#0ea5e9" opacity=".18"/>
+                <rect x="42" y="78" width="24" height="6" rx="3" fill="#0ea5e9" opacity=".5"/>
+              </svg>
+            </div>
+            <div class="surface ai">
+              <div>
+                <div class="surface-k">AI Menu Planner</div>
+                <div class="surface-t">Prompt → catering order.</div>
+                <div class="surface-d">
+                  Takes a short brief — headcount, occasion, budget, dietary needs —
+                  and drafts a balanced menu with quantities and pricing. Cuts the
+                  back-and-forth of ordering for 50+ people to roughly a minute.
+                </div>
+              </div>
+              <div class="tokens">
+                <span>headcount</span>
+                <span>occasion</span>
+                <span>dietary</span>
+                <span>budget</span>
+                <span>→ order</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ─── EXPERIENCE ──────────────────────────────────── -->
+      <section id="experience" class="wrap">
+        <div class="section-head reveal" data-split>
+          <div class="tag"><span class="idx">03 /</span> Experience</div>
+          <h2>Four years, two <em>products</em>, one way of working.</h2>
+        </div>
+        <div class="exp">
+          <aside class="side reveal" style="font-family:var(--mono); font-size:12px; color:var(--ink-500); line-height:1.7;">
+            <p>Shipping since 2022.<br/>Comfortable with ambiguity, resistant to over-abstraction. Prefer 60 honest lines to 300 clever ones.</p>
+          </aside>
+          <div class="slots">
+            <div class="slot reveal">
+              <div class="year">2025 — Present</div>
+              <div class="role">
+                <div class="t">Tech Lead, Relai</div>
+                <div class="c">
+                  Leading engineering at
+                  <a href="https://relai.world" target="_blank" rel="noopener noreferrer">relai.world</a>
+                  — a proptech platform for RERA-verified property buying in Hyderabad.
+                  Owning architecture, guiding a small team, shipping guidance, loan
+                  and legal flows end-to-end.
+                </div>
+              </div>
+              <div class="chip live">Current</div>
+            </div>
+
+            <div class="slot reveal">
+              <div class="year">2025 — Present</div>
+              <div class="role">
+                <div class="t">Founding Engineer, Plattr</div>
+                <div class="c">
+                  Solo-built
+                  <a href="https://plattr.club" target="_blank" rel="noopener noreferrer">plattr.club</a>:
+                  website, Android app, iOS app, and the AI menu planner for bulk
+                  orders. From schema to store listings.
+                </div>
+              </div>
+              <div class="chip">Independent</div>
+            </div>
+
+            <div class="slot reveal">
+              <div class="year">2022 — 2025</div>
+              <div class="role">
+                <div class="t">Full Stack Engineer, Various</div>
+                <div class="c">
+                  Contract and independent work across consumer and B2B products —
+                  web apps, internal dashboards, and mobile experiences in React
+                  Native and native stacks.
+                </div>
+              </div>
+              <div class="chip">Freelance</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── METRICS ─────────────────────────────────────── -->
+      <section class="wrap" aria-label="At a glance">
+        <div class="metrics reveal">
+          <div class="metric">
+            <div class="n" data-n="4">4<em>y</em></div>
+            <div class="l">Shipping products in production</div>
+          </div>
+          <div class="metric">
+            <div class="n" data-n="3">3<em>×</em></div>
+            <div class="l">Surfaces for Plattr — web, iOS, Android</div>
+          </div>
+          <div class="metric">
+            <div class="n" data-n="1">1</div>
+            <div class="l">AI menu planner taking bulk orders live</div>
+          </div>
+          <div class="metric">
+            <div class="n" data-n="0">0<em>→n</em></div>
+            <div class="l">Most things I've touched, built from empty repo</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── STACK ───────────────────────────────────────── -->
+      <section id="stack" class="wrap">
+        <div class="section-head reveal" data-split>
+          <div class="tag"><span class="idx">04 /</span> Stack</div>
+          <h2>The tools, picked for <em>fit</em>, not fashion.</h2>
+        </div>
+        <div class="stack reveal">
+          <div class="cell">
+            <h4>Frontend</h4>
+            <ul>
+              <li>React<span>TS</span></li>
+              <li>Vite<span>build</span></li>
+              <li>Tailwind<span>css</span></li>
+              <li>Framer Motion<span>fx</span></li>
+              <li>SwiftUI<span>ios</span></li>
+            </ul>
+          </div>
+          <div class="cell">
+            <h4>Mobile</h4>
+            <ul>
+              <li>Swift · SwiftUI<span>ios</span></li>
+              <li>Kotlin · Jetpack<span>android</span></li>
+              <li>React Native<span>cross</span></li>
+              <li>Expo<span>tooling</span></li>
+              <li>Push · deep links<span>plumbing</span></li>
+            </ul>
+          </div>
+          <div class="cell">
+            <h4>Backend</h4>
+            <ul>
+              <li>Node · TypeScript<span>api</span></li>
+              <li>Python<span>ai</span></li>
+              <li>PostgreSQL<span>db</span></li>
+              <li>Redis<span>cache</span></li>
+              <li>REST · tRPC<span>rpc</span></li>
+            </ul>
+          </div>
+          <div class="cell">
+            <h4>Infra & AI</h4>
+            <ul>
+              <li>AWS · Vercel<span>host</span></li>
+              <li>Docker<span>runtime</span></li>
+              <li>Claude · OpenAI<span>llm</span></li>
+              <li>Vector search<span>rag</span></li>
+              <li>GitHub Actions<span>ci</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── CONTACT ─────────────────────────────────────── -->
+      <section id="contact" class="wrap">
+        <div class="section-head reveal" data-split>
+          <div class="tag"><span class="idx">05 /</span> Contact</div>
+          <h2>Have a <em>product</em> worth building?</h2>
+        </div>
+
+        <div class="cta reveal">
+          <div class="tag">Currently taking select work</div>
+          <h2>Let's make <em>something</em> worth shipping.</h2>
+          <p>
+            I'm best at stepping into products that need a careful hand across the
+            whole stack — where web, mobile, and backend are all part of the same
+            story. If that sounds like what you're building, send a note.
+          </p>
+          <div class="btn-row">
+            <a href="mailto:purellarishika@gmail.com" class="btn primary">
+              purellarishika@gmail.com
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="tel:+919381464897" class="btn ghost">
+              +91 93814 64897
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3.5 2.5h2.2l1 2.5-1.4 1a7 7 0 0 0 2.7 2.7l1-1.4 2.5 1V11c0 .6-.4 1-1 1A9 9 0 0 1 2.5 3.5c0-.6.4-1 1-1Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/purellarishika/" target="_blank" rel="noopener noreferrer" class="btn ghost">
+              LinkedIn
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+          <div class="cta-socials">
+            <span>Responds within 48h</span>
+            <a href="https://relai.world" target="_blank" rel="noopener noreferrer">Working at Relai</a>
+            <a href="https://plattr.club" target="_blank" rel="noopener noreferrer">Built Plattr</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── FOOTER ──────────────────────────────────────── -->
+      <footer class="wrap">
+        <div class="colophon">
+          <span>© 2026 Rishika Purella</span>
+          <span>Made with quiet attention</span>
+        </div>
+        <div class="colophon">
+          <span>Fraunces · Geist · Geist Mono</span>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // ── Scroll progress rail + sticky-nav border state ──────
+      const nav = document.getElementById("topnav");
+      const progress = document.getElementById("progress-i");
+      const wash = document.querySelector(".hero-wash");
+
+      function onScroll() {
+        const y = window.scrollY;
+        // Nav border appears once we've scrolled a few px.
+        nav.dataset.scrolled = y > 8 ? "true" : "false";
+        // Progress rail — scaleX from 0 to 1.
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? Math.min(1, y / max) : 0;
+        progress.style.setProperty("--p", p.toFixed(4));
+        // Hero wash parallax — moves at ~35% of scroll speed within the hero.
+        if (wash && y < window.innerHeight) {
+          wash.style.setProperty("--wash-y", -(y * 0.35).toFixed(1) + "px");
+        }
+      }
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+
+      // ── Word-split for section headings ─────────────────────
+      // Wraps each word in a span so they can rise in sequence.
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelectorAll("[data-split] h2").forEach((h) => {
+        const frag = document.createDocumentFragment();
+        const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) nodes.push(n);
+        let idx = 0;
+        nodes.forEach((tn) => {
+          const parent = tn.parentNode;
+          const parts = tn.nodeValue.split(/(\s+)/);
+          const out = document.createDocumentFragment();
+          parts.forEach((piece) => {
+            if (!piece) return;
+            if (/^\s+$/.test(piece)) {
+              const sp = document.createElement("span");
+              sp.className = "split-space";
+              out.appendChild(sp);
+            } else {
+              const w = document.createElement("span");
+              w.className = "split-word";
+              w.style.setProperty("--i", idx++);
+              w.textContent = piece;
+              out.appendChild(w);
+            }
+          });
+          parent.replaceChild(out, tn);
+        });
+        h.closest("[data-split]").classList.add("split");
+      });
+
+      // ── Stagger indices for grouped reveals ────────────────
+      document.querySelectorAll(".surfaces > .surface").forEach((el, i) => el.style.setProperty("--i", i));
+      document.querySelectorAll(".slots .slot").forEach((el, i) => el.style.setProperty("--i", i));
+      document.querySelectorAll(".stack .cell").forEach((el, i) => el.style.setProperty("--i", i));
+      document.querySelectorAll(".metrics .metric").forEach((el, i) => el.style.setProperty("--i", i));
+
+      // ── Single IntersectionObserver for everything reveal-related
+      const reveal = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add("seen");
+              reveal.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0.14, rootMargin: "0px 0px -60px 0px" },
+      );
+      document
+        .querySelectorAll(
+          ".reveal, [data-split], .case, .slot, .stack, .metrics",
+        )
+        .forEach((el) => reveal.observe(el));
+
+      // ── Count-up for metric numbers ────────────────────────
+      // Animates numeric portions of "4y", "3×", "1", "0→n" when in view.
+      const numEls = document.querySelectorAll(".metric .n");
+      // Initialize numbers to 0 so there's no visual jump when they animate.
+      if (!reduced) {
+        numEls.forEach((el) => {
+          if (el.firstChild && el.firstChild.nodeType === 3) el.firstChild.nodeValue = "0";
+        });
+      }
+      const countObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const el = e.target;
+            const raw = el.dataset.n;
+            if (raw == null) return;
+            const target = parseFloat(raw);
+            if (Number.isNaN(target)) return;
+            if (reduced) {
+              if (el.firstChild) el.firstChild.nodeValue = String(target);
+              return;
+            }
+            const dur = 900;
+            const start = performance.now();
+            const step = (t) => {
+              const p = Math.min(1, (t - start) / dur);
+              const eased = 1 - Math.pow(1 - p, 3);
+              const cur = Math.round(target * eased);
+              if (el.firstChild) el.firstChild.nodeValue = String(cur);
+              if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+            countObs.unobserve(el);
+          });
+        },
+        { threshold: 0.4 },
+      );
+      numEls.forEach((el) => countObs.observe(el));
+
+      // ── Magnetic lift on case surfaces ─────────────────────
+      // Tilts each surface card slightly toward the cursor.
+      document.querySelectorAll(".surfaces .surface").forEach((card) => {
+        let raf = 0;
+        const onMove = (ev) => {
+          const r = card.getBoundingClientRect();
+          const mx = (ev.clientX - r.left) / r.width - 0.5;
+          const my = (ev.clientY - r.top) / r.height - 0.5;
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            card.style.transform = `translateY(-3px) rotateX(${(-my * 3).toFixed(2)}deg) rotateY(${(mx * 3).toFixed(2)}deg)`;
+          });
+        };
+        const onLeave = () => {
+          cancelAnimationFrame(raf);
+          card.style.transform = "";
+        };
+        card.addEventListener("mousemove", onMove);
+        card.addEventListener("mouseleave", onLeave);
+      });
+
+      // ── Scroll-linked active state for surfaces ────────────
+      // The surface whose center is closest to viewport-center becomes "active";
+      // others dim. Creates a scrubbing focus effect as you scroll the case study.
+      const surfaces = Array.from(document.querySelectorAll(".surfaces .surface"));
+      if (surfaces.length) {
+        let raf = 0;
+        const updateActive = () => {
+          const vh = window.innerHeight;
+          const center = vh / 2;
+          let best = null;
+          let bestDist = Infinity;
+          surfaces.forEach((el) => {
+            const r = el.getBoundingClientRect();
+            // Only consider surfaces that are at least partially in view
+            if (r.bottom < 0 || r.top > vh) return;
+            const midY = r.top + r.height / 2;
+            const dist = Math.abs(midY - center);
+            if (dist < bestDist) {
+              bestDist = dist;
+              best = el;
+            }
+          });
+          surfaces.forEach((el) => {
+            if (best && bestDist < vh * 0.45) {
+              el.dataset.active = el === best ? "true" : "false";
+            } else {
+              // No strongly-centered surface → clear state so everything reads normally
+              delete el.dataset.active;
+            }
+          });
+        };
+        const onScrollActive = () => {
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(updateActive);
+        };
+        window.addEventListener("scroll", onScrollActive, { passive: true });
+        window.addEventListener("resize", onScrollActive);
+        updateActive();
+      }
+    </script>
+  </body>
+</html>
